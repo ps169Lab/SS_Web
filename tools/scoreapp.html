@@ -1,0 +1,172 @@
+<html><head><base href="https://websimcreationengine.com/scoreboard/"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Interactive Scoreboard with Editable Names</title><style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+    h1 {
+        color: #333;
+    }
+    .scoreboard {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    .team {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        min-width: 200px;
+    }
+    .team h2 {
+        margin-top: 0;
+        color: #444;
+        cursor: pointer;
+        transition: color 0.3s;
+    }
+    .team h2:hover {
+        color: #007bff;
+    }
+    .score {
+        font-size: 48px;
+        font-weight: bold;
+        color: #007bff;
+        margin: 10px 0;
+    }
+    .controls button {
+        font-size: 24px;
+        width: 40px;
+        height: 40px;
+        margin: 0 5px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        transition: background-color 0.3s;
+    }
+    .controls button:hover {
+        background-color: #0056b3;
+    }
+    #addTeamForm {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+    }
+    #newTeamName {
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    #addTeamBtn {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #28a745;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    #addTeamBtn:hover {
+        background-color: #218838;
+    }
+    .team-name-edit {
+        font-size: 18px;
+        padding: 5px;
+        width: 80%;
+        margin-bottom: 10px;
+        border: 1px solid #007bff;
+        border-radius: 5px;
+    }
+</style></head><body>
+    <h1>Interactive Scoreboard</h1>
+    <div id="scoreboard" class="scoreboard"></div>
+    <form id="addTeamForm">
+        <input type="text" id="newTeamName" placeholder="Enter team name" required>
+        <button type="submit" id="addTeamBtn">Add Team</button>
+    </form>
+
+    <script>
+        const scoreboard = document.getElementById('scoreboard');
+        const addTeamForm = document.getElementById('addTeamForm');
+        const newTeamName = document.getElementById('newTeamName');
+
+        function createTeam(name) {
+            const team = document.createElement('div');
+            team.classList.add('team');
+            team.innerHTML = `
+                <h2>${name}</h2>
+                <div class="score">0</div>
+                <div class="controls">
+                    <button class="decrement">-</button>
+                    <button class="increment">+</button>
+                </div>
+            `;
+            scoreboard.appendChild(team);
+
+            const score = team.querySelector('.score');
+            const incrementBtn = team.querySelector('.increment');
+            const decrementBtn = team.querySelector('.decrement');
+            const teamNameElement = team.querySelector('h2');
+
+            incrementBtn.addEventListener('click', () => {
+                score.textContent = parseInt(score.textContent) + 1;
+            });
+
+            decrementBtn.addEventListener('click', () => {
+                const currentScore = parseInt(score.textContent);
+                if (currentScore > 0) {
+                    score.textContent = currentScore - 1;
+                }
+            });
+
+            teamNameElement.addEventListener('click', () => {
+                const currentName = teamNameElement.textContent;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = currentName;
+                input.classList.add('team-name-edit');
+                teamNameElement.replaceWith(input);
+                input.focus();
+
+                function saveNewName() {
+                    const newName = input.value.trim();
+                    if (newName) {
+                        teamNameElement.textContent = newName;
+                    }
+                    input.replaceWith(teamNameElement);
+                }
+
+                input.addEventListener('blur', saveNewName);
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        saveNewName();
+                    }
+                });
+            });
+        }
+
+        addTeamForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const teamName = newTeamName.value.trim();
+            if (teamName) {
+                createTeam(teamName);
+                newTeamName.value = '';
+            }
+        });
+
+        // Initialize with two teams
+        createTeam('Team A');
+        createTeam('Team B');
+    </script>
+</body></html>
