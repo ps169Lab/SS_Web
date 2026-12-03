@@ -1,0 +1,57 @@
+page,tag,level,class,order,alt,content
+geography,h1,,section-title,1,,The Geography of Peru
+geography,p,,subtitle,2,,A Land of Three Worlds
+geography,h2,,,3,,Expert Vocabulary
+geography,dt,,vocabulary,4,,Andes
+geography,dd,,vocabulary,5,,A large mountain range that runs through Peru and divides the country into three regions.
+geography,dt,,vocabulary,6,,Biome
+geography,dd,,vocabulary,7,,"A large area of land with its own special weather, plants, and animals."
+geography,dt,,vocabulary,8,,Climate
+geography,dd,,vocabulary,9,,The usual weather in a place over a long period of time.
+geography,dt,,vocabulary,10,,Equator
+geography,dd,,vocabulary,11,,An imaginary line around the middle of the Earth where it is usually very warm.
+geography,h2,,,12,,Where is Peru Located?
+geography,img,,,13,Peru in South America map,https://cdn.britannica.com/33/183733-050-F25A4459/World-Data-Locator-Map-Peru.jpg
+geography,p,standard,,14,,"Peru is a large country located on the western side of South America, right next to the Pacific Ocean. It shares borders with five other countries: Ecuador, Colombia, Brazil, Bolivia, and Chile. Because Peru is near the <strong>equator</strong>, it has many different <strong>climates</strong>—from snowy mountain peaks to hot jungles!"
+geography,p,easy,,15,,"Peru is a big country in South America. It sits next to the Pacific Ocean. Peru is near the middle of the Earth, called the <strong>equator</strong>. Peru has many kinds of weather because of its high mountains."
+geography,img,,,16,Huascarán Sur Mountain,https://peakvisor.com/photo/Peru-Huascaran-Sur-1.jpg
+geography,h2,,,17,,The Three Regions of Peru
+geography,div-start,,region-card,18,,
+geography,p,standard,,19,,"The most important thing to know about Peru's geography is that the <strong>Andes</strong> Mountains split the country into three different sections. Imagine the country as three long strips of land, each with its own look and feel."
+geography,p,easy,,20,,"The giant <strong>Andes</strong> mountains divide Peru into three special parts. Each part has its own plants, animals, and weather."
+geography,img,,,21,Map of Peru's three regions,https://www.peru-explorer.com/wp-content/uploads/peru-map.jpg
+geography,div-end,,,22,,
+geography,h3,,,23,,Comparing the Three Regions
+geography,tr,,region-table,24,,Region Name|What it Looks Like|The Climate (Weather)
+geography,tr,,region-table,25,,"The Coast (Costa)|A narrow, dry strip of desert next to the ocean.|Mild and damp, but almost never rains."
+geography,tr,,region-table,26,,"The Highlands (Sierra)|Giant, snowy peaks in the Andes Mountains.|Cold and crisp with rainy summers."
+geography,tr,,region-table,27,,"The Jungle (Selva)|Flat, thick rainforest that covers 60% of Peru.|Very hot and very rainy all year."
+geography,h3,,,28,,The Coast (Costa)
+geography,img,,,29,Coastal view of Peru,https://cdn.kimkim.com/files/a/trip_plans/featured_photos/d5475a1110dfa5651ec1748fd51a5d2f3bd42321/big-af710d78308ec6cc74fda4c1f84c8892.jpg
+geography,p,standard,,30,,"The Coast is a narrow strip of land along the Pacific Ocean. Most of it is a dry desert, but it has valleys made by rivers flowing from the mountains. The ocean provides many fish and sea animals for the people of Peru."
+geography,p,easy,,31,,"The coast is a dry, sandy area next to the ocean. It does not rain much here. The ocean gives Peru many fish to eat."
+geography,h3,,,32,,The Highlands (Sierra)
+geography,img,,,33,Highlands of the Andes,https://s1.it.atcdn.net/wp-content/uploads/2025/08/CREDITEmilieRistevski.png
+geography,p,standard,,34,,"The Highlands are home to the snowy peaks of the Andes. As you go higher up the mountains, the air gets much colder. This region blocks the clouds from reaching the coast, which is why the coast stays so dry."
+geography,p,easy,,35,,The Highlands are high up in the mountains. It is very cold and snowy at the top. The big mountains block the rain from reaching the coast.
+geography,h3,,,36,,The Amazon Jungle (Selva)
+geography,img,,,37,Amazon Jungle view,https://www.prysmian.com/sites/www.prysmian.com/files/2024-01/peru-banner.png
+geography,p,standard,,38,,The Jungle is a massive rainforest that covers more than half of the country. It is very hot and gets a lot of rain. The mighty Amazon River starts here and flows all the way to the Atlantic Ocean.
+geography,p,easy,,39,,"The Jungle is a big, thick forest. It is very hot and rainy. A huge river called the Amazon starts in this part of Peru."
+geography,h2,,,40,,Natural Resources and Population
+geography,img,,,41,Population density map,https://upload.wikimedia.org/wikipedia/commons/1/16/Population_density_of_Peru_regions.png
+geography,p,standard,,42,,"Peru is rich in natural resources like copper, gold, and silver. Most people (59%) live in cities along the Coast, while others live in the mountains or jungle. Over thousands of years, people have adapted to the land. Ancient groups like the Incas built ""steps"" or terraces into the mountains to grow food."
+geography,p,easy,,43,,"Peru has many treasures like gold and silver in the ground. Most people live in cities by the ocean. Long ago, people learned to grow food on big ""steps"" cut into the hills."
+geography,img,,,44,Terrace farming in Peru,https://cdn.britannica.com/57/196357-004-B50E9D31.jpg
+geography,div-start,,fun-facts,45,,
+geography,h3,,,46,,Geography Fun Facts
+geography,li,,fun-facts-list,47,,The Amazon River starts in Peru!
+geography,li,,fun-facts-list,48,,Peru has 4% of all the fresh water on Earth.
+geography,li,,fun-facts-list,49,,Machu Picchu is a famous ancient city high on a mountain.
+geography,li,,fun-facts-list,50,,The first potatoes came from the Peruvian mountains.
+geography,div-end,,,51,,
+geography,hr,,,52,,
+geography,h2,,,53,,Class Discussion Questions
+geography,li,,discussion-questions,54,,Which of the three regions would you most like to live in? Why?
+geography,li,,discussion-questions,55,,How does the weather change as you travel from the Coast up into the Highlands?
+geography,li,,discussion-questions,56,,"Why do you think the Incas built ""steps"" into the mountains to grow their food?"
