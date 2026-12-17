@@ -4,10 +4,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>New York's Woodland Environment and Resources</title>
+    <title>First Peoples of New York: Haudenosaunee and Algonquian</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="../reading-level-toggle.css" />
     <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <style>
+        .pause-note {
+            text-align: center;
+            font-size: 1.5rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -25,54 +31,19 @@
             navLinks.classList.toggle('active');
         }
     </script>
+
     <main>
-        <article>
-            <h1 class="section-title">New York's Woodland Environment</h1>
-            <p class="subtitle">How Forests, Waterways, and Seasons Shaped Haudenosaunee and Algonquian Life</p>
-
-            <div class="vocabulary">
-                <h3>Expert Vocabulary</h3>
-                <ul>
-                    <li><strong>Natural Resources:</strong> <span class="standard-reading">Materials found in nature—like trees, water, soil, and wildlife—that people use to meet their needs.</span><span class="easy-reading">Useful things from nature, like trees, water, and animals.</span></li>
-                    <li><strong>Seasonal:</strong> <span class="standard-reading">Patterns or changes in movement, work, and food gathering that follow the four seasons.</span><span class="easy-reading">Changes that happen during different seasons of the year.</span></li>
-                    <li><strong>Sustainable:</strong> <span class="standard-reading">Using natural resources carefully so they stay healthy and available for future generations.</span><span class="easy-reading">Using nature's resources carefully so they do not run out.</span></li>
-                    <li><strong>Three Sisters:</strong> <span class="standard-reading">Corn, beans, and squash planted together so each crop helps the others grow strong.</span><span class="easy-reading">Corn, beans, and squash grown together to help each other grow.</span></li>
-                </ul>
-            </div>
-
-            <h2>Homes and Tools from the Woods</h2>
-            <p>
-                <span class="standard-reading">The Northeast Woodlands gave New York's Native peoples dense forests, rivers, lakes, and fertile soil. Haudenosaunee nations built large, sturdy longhouses from wood poles and bark—sometimes over 100 feet long—for extended families in long-lasting villages, while Algonquian peoples often built dome-shaped wigwams for seasonal camps.</span>
-                <span class="easy-reading">New York's woods and waters gave people what they needed. Haudenosaunee families built big bark longhouses in villages, while Algonquian groups often built wigwams for seasonal camps.</span>
-            </p>
-            <p>
-                <span class="standard-reading">Wood, bark, and bone became everyday tools, bowls, and boats. Algonquian nations were especially known for lightweight birchbark canoes that glided easily across rivers and lakes, while palisade walls made of wooden posts helped protect villages.</span>
-                <span class="easy-reading">People made bowls, tools, and boats from wood and bone. Algonquian nations made light birchbark canoes for rivers and lakes, and wooden palisades helped protect villages.</span>
-            </p>
-            <!-- Image idea: Longhouse or birchbark canoe in the Northeast Woodlands -->
-            <p style="text-align: center; font-size: 1.5rem;">⏸️ Pause here to answer the next question in your notes ⏸️</p>
-
-            <h2>Seasons, Farming, and Caring for the Land</h2>
-            <p>
-                <span class="standard-reading">Haudenosaunee farmers relied heavily on farming the Three Sisters—corn gave beans a stalk to climb, beans enriched the soil, and broad squash leaves shaded out weeds and held moisture. Many Algonquian groups followed strong seasonal cycles, fishing along rivers and coasts in spring, gathering in summer, and hunting in autumn.</span>
-                <span class="easy-reading">Haudenosaunee farmers grew corn, beans, and squash together so they helped one another. Many Algonquian groups moved with the seasons to fish, gather plants, and hunt.</span>
-            </p>
-            <p>
-                <span class="standard-reading">Respect for nature guided how both groups used resources sustainably. Hunters used animal parts carefully, and communities sometimes shifted villages every 10 to 20 years so nearby soil and firewood could rest and recover for future generations.</span>
-                <span class="easy-reading">Both groups respected nature and tried not to waste. Moving villages every 10 to 20 years let soil and trees rest so the land stayed healthy for the future.</span>
-            </p>
-            <!-- Image idea: Three Sisters planting or seasonal woodland hunting/fishing scene -->
-            <p style="text-align: center; font-size: 1.5rem;">⏸️ Pause here to answer the next question in your notes ⏸️</p>
-
-            <hr />
-
-            <h2>Class Discussion Questions</h2>
-            <ul>
-                <li><strong>Farming vs. Seasonal Moves:</strong> How did Haudenosaunee farming of the Three Sisters compare with Algonquian seasonal movement across woods, rivers, and coasts?</li>
-                <li><strong>Caring for the Future:</strong> Why was shifting villages every 10 to 20 years or using resources carefully important for keeping the environment healthy?</li>
-            </ul>
-        </article>
+        <article id="page-content"></article>
     </main>
+
+    <script src="../reading-level-toggle.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script>
+        const PAGE_KEY = "woodland-environment";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0j-XQ0qesSL17DcY6hmISlZboqJHbmlasM0noDPrxgask6tX5mkBmEjUKGGQLvK1OLUcnVk-7xUXv/pub?output=csv";
+    </script>
+    <script src="unit-content-loader.js"></script>
 
     <div id="google_translate_element" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;"></div>
     <script type="text/javascript">
@@ -83,8 +54,6 @@
         }
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    <script src="../reading-level-toggle.js"></script>
 </body>
 
 </html>

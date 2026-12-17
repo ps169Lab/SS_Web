@@ -4,10 +4,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daily Life: Haudenosaunee and Algonquian</title>
+    <title>First Peoples of New York: Haudenosaunee and Algonquian</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="../reading-level-toggle.css" />
     <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <style>
+        .pause-note {
+            text-align: center;
+            font-size: 1.5rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -25,54 +31,19 @@
             navLinks.classList.toggle('active');
         }
     </script>
+
     <main>
-        <article>
-            <h1 class="section-title">Daily Life and Community Roles</h1>
-            <p class="subtitle">How Families, Work, Learning, and Games Shaped Haudenosaunee and Algonquian Life</p>
-
-            <div class="vocabulary">
-                <h3>Expert Vocabulary</h3>
-                <ul>
-                    <li><strong>Longhouse:</strong> <span class="standard-reading">A large, bark-covered wooden home shared by multiple related families in a settled village.</span><span class="easy-reading">A big wooden home covered in bark where many related families lived.</span></li>
-                    <li><strong>Wigwam:</strong> <span class="standard-reading">A smaller, dome-shaped dwelling made from bent poles and bark or skins, often used for seasonal camps.</span><span class="easy-reading">A smaller round house made of poles, bark, or skins.</span></li>
-                    <li><strong>Gender Roles:</strong> <span class="standard-reading">Shared responsibilities and tasks that helped families and communities meet daily needs.</span><span class="easy-reading">Different jobs and tasks people did to help the community.</span></li>
-                    <li><strong>Lacrosse:</strong> <span class="standard-reading">A traditional stick-and-ball game developed by Indigenous nations for community gathering, skill, and ceremony.</span><span class="easy-reading">A traditional stick-and-ball game started by Native Americans.</span></li>
-                </ul>
-            </div>
-
-            <h2>Homes and Family Life</h2>
-            <p>
-                <span class="standard-reading">Haudenosaunee families often lived in longhouses stretching over 100 feet long, where 10 to 20 clan families shared cooking fires and raised sleeping platforms in year-round farming villages. Because many Algonquian groups moved across woodland, river, and coastal areas with the seasons, they often built wigwams for seasonal camps or larger shelters in winter.</span>
-                <span class="easy-reading">Haudenosaunee families lived in long bark longhouses in year-round villages. Algonquian groups often moved with the seasons, building wigwams for camps and sturdier homes in winter.</span>
-            </p>
-            <p>
-                <span class="standard-reading">Both groups relied on forest and river resources to build homes, cook food, and keep warm. Children learned by watching and helping adults—practicing farming, basketry, cooking, hunting, fishing, and woodworking—while elders shared winter stories that taught history and values.</span>
-                <span class="easy-reading">Families used wood, bark, and animal skins for homes and warm bedding. Children learned skills by helping adults and listening to elders tell stories in winter.</span>
-            </p>
-            <!-- Image idea: Longhouse interior/exterior and wigwam or seasonal woodland camp -->
-            <p style="text-align: center; font-size: 1.5rem;">⏸️ Pause here to answer the next question in your notes ⏸️</p>
-
-            <h2>Work, Seasons, and Games</h2>
-            <p>
-                <span class="standard-reading">Community work depended on both people's roles and the land. In Haudenosaunee farming villages, women played a central role planting and harvesting the Three Sisters while men helped clear fields and build structures; in Algonquian communities, seasonal fishing, gathering berries and nuts, and hunting deer or small game shifted across the year.</span>
-                <span class="easy-reading">Work matched the seasons and the land. Haudenosaunee women grew the Three Sisters while men helped clear land and build, and Algonquian people fished, gathered, and hunted across the seasons.</span>
-            </p>
-            <p>
-                <span class="standard-reading">Daily life also included games and celebrations that brought communities together, such as lacrosse and winter snowsnake. Whether in settled Haudenosaunee villages or seasonal Algonquian camps, teamwork and skill kept each community strong.</span>
-                <span class="easy-reading">People also played games like lacrosse and snowsnake to build skill and bring communities together.</span>
-            </p>
-            <!-- Image idea: Three Sisters crops, basket weaving, or traditional woodland game -->
-            <p style="text-align: center; font-size: 1.5rem;">⏸️ Pause here to answer the next question in your notes ⏸️</p>
-
-            <hr />
-
-            <h2>Class Discussion Questions</h2>
-            <ul>
-                <li><strong>Homes and Seasons:</strong> Why did longhouses fit year-round Haudenosaunee farming villages, while seasonal moves shaped Algonquian shelters?</li>
-                <li><strong>Learning and Community:</strong> How did helping with daily tasks and listening to winter stories prepare children for life in their community?</li>
-            </ul>
-        </article>
+        <article id="page-content"></article>
     </main>
+
+    <script src="../reading-level-toggle.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script>
+        const PAGE_KEY = "daily-life";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0j-XQ0qesSL17DcY6hmISlZboqJHbmlasM0noDPrxgask6tX5mkBmEjUKGGQLvK1OLUcnVk-7xUXv/pub?output=csv";
+    </script>
+    <script src="unit-content-loader.js"></script>
 
     <div id="google_translate_element" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;"></div>
     <script type="text/javascript">
@@ -83,8 +54,6 @@
         }
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    <script src="../reading-level-toggle.js"></script>
 </body>
 
 </html>

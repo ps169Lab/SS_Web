@@ -8,6 +8,12 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="../reading-level-toggle.css" />
     <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <style>
+        .pause-note {
+            text-align: center;
+            font-size: 1.5rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -25,54 +31,19 @@
             navLinks.classList.toggle('active');
         }
     </script>
+
     <main>
-        <article>
-            <h1 class="section-title">First Peoples of New York</h1>
-            <p class="subtitle">How Haudenosaunee and Algonquian Nations Used Forest, River, and Coastal Resources</p>
-
-            <div class="vocabulary">
-                <h3>Expert Vocabulary</h3>
-                <ul>
-                    <li><strong>Indigenous:</strong> <span class="standard-reading">The first peoples to live in a region, long before outside newcomers arrived.</span><span class="easy-reading">The first people to live in a place.</span></li>
-                    <li><strong>Haudenosaunee:</strong> <span class="standard-reading">The Six Nations of the Iroquois—Mohawk, Oneida, Onondaga, Cayuga, Seneca, and Tuscarora—meaning "People of the Longhouse."</span><span class="easy-reading">Six connected nations in New York that mean "People of the Longhouse."</span></li>
-                    <li><strong>Algonquian:</strong> <span class="standard-reading">A group of related language nations, including the Lenape, Mahican, Wappinger, and Montauk, living across eastern and coastal areas.</span><span class="easy-reading">A group of nations, like the Lenape and Mahican, with related languages.</span></li>
-                    <li><strong>Confederacy:</strong> <span class="standard-reading">Distinct nations or groups joining together in an alliance for peace and shared decisions.</span><span class="easy-reading">Groups working together as a team.</span></li>
-                </ul>
-            </div>
-
-            <h2>The Northeast Woodlands Homeland</h2>
-            <p>
-                <span class="standard-reading">Long before Europeans arrived, Indigenous nations lived across North America for thousands of years. What is now New York State sits in the Northeast Woodlands, filled with thick forests, rivers, lakes, and wildlife. Trees gave people wood, bark, and firewood, while rivers and forests provided fish, deer, and wild plants.</span>
-                <span class="easy-reading">Indigenous nations lived in North America for thousands of years. New York had thick forests, rivers, lakes, and animals. Trees gave wood and bark, and rivers and woods gave food.</span>
-            </p>
-            <p>
-                <span class="standard-reading">Across New York, two major Indigenous groups—the Haudenosaunee (Iroquois) and Algonquian-speaking nations—used these same woodland resources in different ways. Where a nation lived shaped how they farmed, traveled, and built communities.</span>
-                <span class="easy-reading">In New York, Haudenosaunee and Algonquian nations used nature's gifts in different ways. Where they lived changed how they got food, traveled, and lived together.</span>
-            </p>
-            <!-- Image idea: Map of Northeast Woodlands showing Haudenosaunee and Algonquian homelands -->
-            <p style="text-align: center; font-size: 1.5rem;">⏸️ Pause here to answer the next question in your notes ⏸️</p>
-
-            <h2>Haudenosaunee and Algonquian: Different Ways of Life</h2>
-            <p>
-                <span class="standard-reading">The Haudenosaunee lived mainly across central and western New York and formed a powerful confederacy of six nations. Relying heavily on rich inland soil, they farmed large fields of the "Three Sisters"—corn, beans, and squash—and lived in settled villages with long wooden longhouses housing large extended families.</span>
-                <span class="easy-reading">The Haudenosaunee lived in central and western New York and joined six nations together. They grew lots of corn, beans, and squash and lived in big wooden longhouses.</span>
-            </p>
-            <p>
-                <span class="standard-reading">Algonquian nations—including the Lenape, Mahican, Wappinger, and Montauk—lived along the Hudson Valley, Long Island, and the Atlantic coast. While they also farmed and hunted forest animals, coastal and river resources played a bigger role, with fishing, shellfish gathering, and seasonal moves between inland and shoreline camps.</span>
-                <span class="easy-reading">Algonquian nations, like the Lenape and Mahican, lived near rivers and the ocean. They farmed and hunted too, and they also caught fish and shellfish and moved with the seasons.</span>
-            </p>
-            <!-- Image idea: Side-by-side or comparison images of a longhouse village and river/coastal woodland life -->
-            <p style="text-align: center; font-size: 1.5rem;">⏸️ Pause here to answer the next question in your notes ⏸️</p>
-
-            <hr />
-
-            <h2>Class Discussion Questions</h2>
-            <ul>
-                <li><strong>Land Shapes Culture:</strong> How did living inland versus living near rivers and the coast give Haudenosaunee and Algonquian nations different everyday resources?</li>
-                <li><strong>Working Together:</strong> Why was forming a confederacy important for the Haudenosaunee nations in the Northeast Woodlands?</li>
-            </ul>
-        </article>
+        <article id="page-content"></article>
     </main>
+
+    <script src="../reading-level-toggle.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script>
+        const PAGE_KEY = "first-peoples-ny";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0j-XQ0qesSL17DcY6hmISlZboqJHbmlasM0noDPrxgask6tX5mkBmEjUKGGQLvK1OLUcnVk-7xUXv/pub?output=csv";
+    </script>
+    <script src="unit-content-loader.js"></script>
 
     <div id="google_translate_element" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;"></div>
     <script type="text/javascript">
@@ -83,8 +54,6 @@
         }
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    <script src="../reading-level-toggle.js"></script>
 </body>
 
 </html>

@@ -4,10 +4,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Leadership and Decisions: Haudenosaunee and Algonquian</title>
+    <title>First Peoples of New York: Haudenosaunee and Algonquian</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="../reading-level-toggle.css" />
     <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <style>
+        .pause-note {
+            text-align: center;
+            font-size: 1.5rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -25,54 +31,19 @@
             navLinks.classList.toggle('active');
         }
     </script>
+
     <main>
-        <article>
-            <h1 class="section-title">Leadership and Decisions</h1>
-            <p class="subtitle">How Land and Lifestyle Shaped Haudenosaunee and Algonquian Government</p>
-
-            <div class="vocabulary">
-                <h3>Expert Vocabulary</h3>
-                <ul>
-                    <li><strong>Sachem:</strong> <span class="standard-reading">A Haudenosaunee chief or council leader who helped make decisions for the nation and confederacy.</span><span class="easy-reading">A Haudenosaunee leader or chief.</span></li>
-                    <li><strong>Clan:</strong> <span class="standard-reading">An extended family group tied to a shared ancestor and animal symbol.</span><span class="easy-reading">A big family group with a shared ancestor.</span></li>
-                    <li><strong>Matrilineal:</strong> <span class="standard-reading">Tracing family identity and clan membership through mothers rather than fathers.</span><span class="easy-reading">Passing family and clan membership through mothers.</span></li>
-                    <li><strong>Ogima:</strong> <span class="standard-reading">A village leader or chief among Algonquian nations who helped guide community decisions.</span><span class="easy-reading">An Algonquian village leader.</span></li>
-                </ul>
-            </div>
-
-            <h2>Haudenosaunee Government and Clan Mothers</h2>
-            <p>
-                <span class="standard-reading">Because Haudenosaunee nations farmed settled villages across central and western New York, they built a lasting six-nation confederacy guided by the Great Law of Peace. Leaders called sachems met in council to discuss peace, trade, and shared plans.</span>
-                <span class="easy-reading">Because the Haudenosaunee lived in settled farming villages, six nations worked together in a confederacy. Leaders called sachems met in council to make big choices.</span>
-            </p>
-            <p>
-                <span class="standard-reading">Clans were matrilineal, giving Haudenosaunee women strong voices in leadership. Elder women called Clan Mothers selected male sachems for their clans and could remove a leader if he failed to serve the people well.</span>
-                <span class="easy-reading">Clans passed through mothers, giving women strong power. Clan Mothers picked sachems and could remove a leader if he did not do a good job.</span>
-            </p>
-            <!-- Image idea: Haudenosaunee council meeting or clan symbolism -->
-            <p style="text-align: center; font-size: 1.5rem;">⏸️ Pause here to answer the next question in your notes ⏸️</p>
-
-            <h2>Algonquian Villages and Community Roles</h2>
-            <p>
-                <span class="standard-reading">Many Algonquian communities in eastern and coastal New York moved with the seasons to fish, hunt, and gather, so villages often stayed more independent instead of uniting under one central council. A village chief, or ogima, worked with community members to guide seasonal moves and shared tasks.</span>
-                <span class="easy-reading">Many Algonquian groups moved with the seasons to find food, so villages often stayed independent. A chief, or ogima, helped guide the village.</span>
-            </p>
-            <p>
-                <span class="standard-reading">In both Haudenosaunee and Algonquian communities, people had specialized roles—such as spiritual healers, storytellers, hunters, farmers, and potters or woodworkers—that helped everyone work together and meet daily needs.</span>
-                <span class="easy-reading">In both groups, people had special jobs like healers, storytellers, farmers, hunters, and potters to help the community thrive.</span>
-            </p>
-            <!-- Image idea: Woodland village scene or Algonquian/Haudenosaunee pottery and crafts -->
-            <p style="text-align: center; font-size: 1.5rem;">⏸️ Pause here to answer the next question in your notes ⏸️</p>
-
-            <hr />
-
-            <h2>Class Discussion Questions</h2>
-            <ul>
-                <li><strong>Settled vs. Seasonal:</strong> How did living in settled farming villages versus moving with the seasons shape how Haudenosaunee and Algonquian communities organized leadership?</li>
-                <li><strong>Voices in Leadership:</strong> How did Clan Mothers in Haudenosaunee society hold leaders accountable to the community?</li>
-            </ul>
-        </article>
+        <article id="page-content"></article>
     </main>
+
+    <script src="../reading-level-toggle.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script>
+        const PAGE_KEY = "leadership-decisions";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0j-XQ0qesSL17DcY6hmISlZboqJHbmlasM0noDPrxgask6tX5mkBmEjUKGGQLvK1OLUcnVk-7xUXv/pub?output=csv";
+    </script>
+    <script src="unit-content-loader.js"></script>
 
     <div id="google_translate_element" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;"></div>
     <script type="text/javascript">
@@ -83,8 +54,6 @@
         }
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    <script src="../reading-level-toggle.js"></script>
 </body>
 
 </html>
