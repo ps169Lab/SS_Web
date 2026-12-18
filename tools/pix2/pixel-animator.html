@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pixel Animator - Simple Edition</title>
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -83,6 +83,7 @@
             const [teacherAuth, setTeacherAuth] = useState(null);
             const [teacherProjects, setTeacherProjects] = useState([]);
             const [teacherFilter, setTeacherFilter] = useState('');
+            const [teacherSort, setTeacherSort] = useState('student');
             const [selected, setSelected] = useState({});
 
             const canvasRef = useRef(null);
@@ -364,12 +365,29 @@
 
             // ---- Teacher mode ----
             const keyOf = (p) => p.student + '||' + p.name;
+
             const teacherShown = teacherProjects.filter(p =>
                 p.student.toLowerCase().includes(teacherFilter.trim().toLowerCase()));
-            const teacherGroups = Object.entries(teacherShown.reduce((acc, p) => {
-                (acc[p.student] = acc[p.student] || []).push(p);
-                return acc;
-            }, {})).sort((a, b) => a[0].localeCompare(b[0]));
+
+            // Sort across all students when sorting by date.
+            const teacherSorted = [...teacherShown].sort((a, b) => {
+                if (teacherSort === 'newest') {
+                    return new Date(b.saved) - new Date(a.saved);
+                }
+                if (teacherSort === 'oldest') {
+                    return new Date(a.saved) - new Date(b.saved);
+                }
+                return a.student.localeCompare(b.student);
+            });
+
+            // Keep the original student grouping when sorting by student name.
+            const teacherGroups = teacherSort === 'student'
+                ? Object.entries(teacherSorted.reduce((acc, p) => {
+                    (acc[p.student] = acc[p.student] || []).push(p);
+                    return acc;
+                }, {}))
+                : [['All Projects', teacherSorted]];
+
             const selectedCount = teacherProjects.filter(p => selected[keyOf(p)]).length;
 
             const teacherSignIn = () => cloudRun(async () => {
@@ -393,6 +411,7 @@
                 setTeacherProjects([]);
                 setSelected({});
                 setTeacherFilter('');
+                setTeacherSort('student');
                 setShowTeacherLogin(false);
                 setCloudMsg('');
             };
@@ -559,8 +578,8 @@
                             <div className="flex items-center gap-3 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Grid Size</span>
                                 <div className="flex items-center gap-2">
-                                    <input 
-                                        type="number" 
+                                    <input
+                                        type="number"
                                         value={gridSize}
                                         onChange={(e) => handleGridSizeChange(parseInt(e.target.value) || 16)}
                                         className="w-12 bg-white border border-slate-200 rounded px-1.5 py-0.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-orange-500/20"
@@ -625,8 +644,8 @@
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <input 
-                                            type="number" 
+                                        <input
+                                            type="number"
                                             value={gridSize}
                                             onChange={(e) => { handleGridSizeChange(parseInt(e.target.value) || 16); }}
                                             className="w-14 bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-sm font-mono text-center focus:outline-none focus:ring-2 focus:ring-orange-500/20"
@@ -705,9 +724,9 @@
                         <div className="space-y-6 min-w-0">
                             {/* Editor */}
                             <div className="flex flex-col items-center justify-center bg-white border border-slate-200 rounded-3xl p-8 min-h-[500px] shadow-xl relative">
-                                <div 
+                                <div
                                     className="grid gap-0 border border-slate-200 shadow-2xl"
-                                    style={{ 
+                                    style={{
                                         gridTemplateColumns: `repeat(${gridSize}, 1fr)`,
                                         width: 'min(80vw, 600px)',
                                         aspectRatio: '1/1',
@@ -784,9 +803,9 @@
                                 </h3>
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Your Name</label>
-                                    <input 
-                                        type="text" 
-                                        placeholder="Type your name..." 
+                                    <input
+                                        type="text"
+                                        placeholder="Type your name..."
                                         value={studentName}
                                         onChange={(e) => setStudentName(e.target.value)}
                                         className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-100 focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all font-medium"
@@ -859,8 +878,32 @@
                                                 <button onClick={teacherSignOut} className="text-xs font-bold uppercase text-slate-400 hover:text-slate-600">Sign out</button>
                                             </div>
                                         </div>
-                                        <input type="text" placeholder="Filter by student name..." value={teacherFilter} onChange={(e) => setTeacherFilter(e.target.value)}
-                                            className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500/20 font-medium" />
+
+                                        <input
+                                            type="text"
+                                            placeholder="Filter by student name..."
+                                            value={teacherFilter}
+                                            onChange={(e) => setTeacherFilter(e.target.value)}
+                                            className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500/20 font-medium"
+                                        />
+
+                                        {/* Teacher sorting dropdown */}
+                                        <div className="flex items-center gap-3">
+                                            <label htmlFor="teacher-sort" className="text-xs font-bold text-slate-500 whitespace-nowrap">
+                                                Sort by:
+                                            </label>
+                                            <select
+                                                id="teacher-sort"
+                                                value={teacherSort}
+                                                onChange={(e) => setTeacherSort(e.target.value)}
+                                                className="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-medium text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                                            >
+                                                <option value="student">Student Name</option>
+                                                <option value="newest">Newest First</option>
+                                                <option value="oldest">Oldest First</option>
+                                            </select>
+                                        </div>
+
                                         <div className="flex items-center justify-between gap-2 flex-wrap">
                                             <div className="flex gap-4 text-xs font-bold uppercase text-slate-400">
                                                 <button onClick={() => setSelected(Object.fromEntries(teacherShown.map(p => [keyOf(p), true])))} className="hover:text-slate-600">Select all shown</button>
@@ -871,17 +914,27 @@
                                                 {cloudBusy ? 'WORKING...' : `DOWNLOAD ${selectedCount} GIF${selectedCount === 1 ? '' : 'S'}`}
                                             </button>
                                         </div>
-                                        {teacherGroups.length === 0 && <p className="text-sm text-slate-400">No projects found.</p>}
+
+                                        {teacherShown.length === 0 && <p className="text-sm text-slate-400">No projects found.</p>}
+
                                         {teacherGroups.map(([student, list]) => (
                                             <div key={student} className="space-y-1">
                                                 <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400">{student}</h4>
                                                 {list.map((p) => (
                                                     <div key={keyOf(p)} className="flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-3 py-2">
-                                                        <input type="checkbox" checked={!!selected[keyOf(p)]}
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={!!selected[keyOf(p)]}
                                                             onChange={() => setSelected({ ...selected, [keyOf(p)]: !selected[keyOf(p)] })}
-                                                            className="w-4 h-4 accent-orange-500" />
-                                                        <span className="flex-1 font-bold text-sm text-slate-800 truncate">{p.name}</span>
-                                                        <span className="text-xs text-slate-400">{new Date(p.saved).toLocaleDateString()}</span>
+                                                            className="w-4 h-4 accent-orange-500"
+                                                        />
+                                                        <span className="flex-1 min-w-0 font-bold text-sm text-slate-800 truncate">
+                                                            {teacherSort !== 'student' && (
+                                                                <span className="text-orange-600">{p.student} - </span>
+                                                            )}
+                                                            {p.name}
+                                                        </span>
+                                                        <span className="text-xs text-slate-400 flex-shrink-0">{new Date(p.saved).toLocaleDateString()}</span>
                                                         <button onClick={() => teacherOpen(p)} disabled={cloudBusy} className="text-xs font-bold uppercase text-orange-500 hover:text-orange-600">Open</button>
                                                     </div>
                                                 ))}
@@ -951,7 +1004,16 @@
                                     </button>
                                 )}
 
-                                {cloudMsg && <p className="text-sm font-medium text-orange-700 bg-orange-50 border border-orange-100 rounded-xl px-4 py-2">{cloudMsg}</p>}
+                                {/* Green confirmation for successful saves */}
+                                {cloudMsg && (
+                                    <p className={`text-sm font-bold rounded-xl px-4 py-3 border ${
+                                        cloudMsg === 'Saved!'
+                                            ? 'text-green-800 bg-green-100 border-green-300'
+                                            : 'text-orange-700 bg-orange-50 border-orange-100'
+                                    }`}>
+                                        {cloudMsg === 'Saved!' ? '✓ Saved!' : cloudMsg}
+                                    </p>
+                                )}
                             </div>
                         </div>
                     )}
